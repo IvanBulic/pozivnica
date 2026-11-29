@@ -40,7 +40,7 @@
       return {
         transform: "translateY(" + y + "px)",
         offset: (y - start) / -start,
-        easing: "cubic-bezier(.4, .15, .6, .85)"
+        easing: "cubic-bezier(.1, .01, .6, .1)"
       };
     });
     printStrip.style.transition = "none";
