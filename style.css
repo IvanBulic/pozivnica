@@ -137,8 +137,8 @@ img { display: block; }
   width: 100%;
   height: 100vh;
   height: 100dvh;
-  padding: max(26px, env(safe-area-inset-top)) 20px max(22px, env(safe-area-inset-bottom));
-  gap: clamp(10px, 2vh, 22px);
+  padding: max(18px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  gap: clamp(8px, 1.5vh, 18px);
 }
 .intro-head { text-align: center; animation: fadeIn 1.4s ease both; }
 .intro .names {
@@ -165,8 +165,8 @@ img { display: block; }
   position: relative;
   height: 100%;
   aspect-ratio: 10 / 19;
-  max-width: 86vw;
-  padding: clamp(6px, 1.1vh, 11px);
+  max-width: 90vw;
+  padding: clamp(5px, .8vh, 9px);
   border-radius: 10px;
   background: linear-gradient(145deg, #5a5651 0%, #1c1a18 28%, #47433e 52%, #151311 78%, #3c3833 100%);
   box-shadow:
@@ -184,7 +184,7 @@ img { display: block; }
   background: #8d8882;
   box-shadow: inset 0 0 0 1px rgba(0,0,0,.7);
 }
-.wall { --d: 7.5cqw; position: absolute; inset: 0; }
+.wall { --d: 5cqw; position: absolute; inset: 0; }
 .wall-top {
   clip-path: polygon(0 0, 100% 0, calc(100% - var(--d)) var(--d), var(--d) var(--d));
   background: linear-gradient(180deg, #1b1917, #4b4742);
@@ -203,7 +203,7 @@ img { display: block; }
 }
 .tray-back {
   position: absolute;
-  inset: 7.5cqw;
+  inset: 5cqw;
   container-type: size;
   overflow: hidden;
   display: flex;
