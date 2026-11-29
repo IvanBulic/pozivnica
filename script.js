@@ -2,102 +2,60 @@
   "use strict";
 
   const WEDDING_DATE = new Date("2027-04-24T15:00:00+02:00");
-  const SVG_NS = "http://www.w3.org/2000/svg";
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Gypsophila (procedurally drawn) ---------- */
-  function rng(seed) {
-    return function () {
-      seed = (seed * 16807) % 2147483647;
-      return (seed - 1) / 2147483646;
-    };
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  /* ---------- Intro: photobooth print ---------- */
+  const intro = document.getElementById("intro");
+  const printStrip = document.getElementById("print-strip");
+  const printShots = Array.from(printStrip.querySelectorAll(".shot"));
+  const openBtn = document.getElementById("open-invite");
+  const inviteHero = document.querySelector(".invite-hero");
+
+  function showOpenButton() { openBtn.classList.add("show"); }
+
+  function imagesReady(imgs) {
+    return Promise.race([
+      Promise.all(imgs.map(function (img) {
+        return img.complete ? Promise.resolve() : new Promise(function (r) { img.onload = img.onerror = r; });
+      })),
+      wait(4000)
+    ]);
   }
 
-  function el(name, attrs) {
-    const node = document.createElementNS(SVG_NS, name);
-    for (const k in attrs) node.setAttribute(k, attrs[k]);
-    return node;
-  }
-
-  function drawFloral(svg, opts) {
-    const rand = rng(opts.seed);
-    const stems = el("g", { fill: "none", stroke: "#7f9468", "stroke-linecap": "round" });
-    const buds = el("g", { fill: "#fff", stroke: "#c3cbbd", "stroke-width": "0.6" });
-    const dots = el("g", { fill: "#9aa58f" });
-    svg.appendChild(stems);
-    svg.appendChild(buds);
-    svg.appendChild(dots);
-
-    function floret(x, y, size) {
-      const petals = 4 + Math.floor(rand() * 4);
-      for (let i = 0; i < petals; i++) {
-        const a = rand() * Math.PI * 2;
-        const d = rand() * size * 1.1;
-        buds.appendChild(el("circle", {
-          cx: (x + Math.cos(a) * d).toFixed(1),
-          cy: (y + Math.sin(a) * d).toFixed(1),
-          r: (size * (0.45 + rand() * 0.5)).toFixed(1)
-        }));
-      }
-      if (rand() > 0.5) dots.appendChild(el("circle", { cx: x.toFixed(1), cy: y.toFixed(1), r: (size * 0.25).toFixed(1) }));
+  async function printPhotos() {
+    if (reducedMotion) {
+      printShots.forEach(function (s) { s.classList.add("developed"); });
+      printStrip.style.transform = "none";
+      showOpenButton();
+      return;
     }
+    await imagesReady(printShots.map(function (s) { return s.querySelector("img"); }));
+    await wait(700);
+    setTimeout(showOpenButton, 4200);
 
-    function branch(x, y, angle, len, width, depth) {
-      const bend = (rand() - 0.5) * 0.6;
-      const mx = x + Math.cos(angle + bend) * len * 0.5;
-      const my = y + Math.sin(angle + bend) * len * 0.5;
-      const ex = x + Math.cos(angle) * len;
-      const ey = y + Math.sin(angle) * len;
-      stems.appendChild(el("path", {
-        d: `M${x.toFixed(1)} ${y.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`,
-        "stroke-width": width.toFixed(2)
-      }));
-
-      if (depth <= 0 || len < 14) {
-        floret(ex, ey, 3 + rand() * 3.5);
-        return;
-      }
-      const kids = 2 + Math.floor(rand() * 2);
-      for (let i = 0; i < kids; i++) {
-        const t = 0.45 + rand() * 0.55;
-        const bx = (1 - t) * (1 - t) * x + 2 * (1 - t) * t * mx + t * t * ex;
-        const by = (1 - t) * (1 - t) * y + 2 * (1 - t) * t * my + t * t * ey;
-        const spread = (rand() - 0.5) * 1.5;
-        branch(bx, by, angle + spread, len * (0.45 + rand() * 0.3), width * 0.7, depth - 1);
-      }
-      floret(ex, ey, 3 + rand() * 3);
+    const height = printStrip.offsetHeight;
+    const gap = parseFloat(getComputedStyle(printStrip).rowGap) || 0;
+    for (const shot of printShots) {
+      const revealed = shot.offsetTop + shot.offsetHeight + gap / 2;
+      printStrip.style.transform = "translateY(" + (height - revealed) + "px)";
+      await wait(900);
+      shot.classList.add("developed");
+      await wait(650);
     }
-
-    opts.origins.forEach(function (o) { branch(o.x, o.y, o.angle, o.len, o.width || 1.4, o.depth || 4); });
+    printStrip.style.transform = "translateY(0)";
+    showOpenButton();
   }
+  printPhotos();
 
-  function topOrigins() {
-    const list = [];
-    const rand = rng(7);
-    for (let i = 0; i <= 26; i++) {
-      const x = -40 + i * (1280 / 26) + (rand() - 0.5) * 30;
-      const fromCenter = Math.abs(x - 600) / 600;
-      const len = 30 + Math.pow(fromCenter, 1.6) * 190 + rand() * 30;
-      const tilt = (x < 600 ? -1 : 1) * (0.15 + fromCenter * 0.35);
-      list.push({ x: x, y: -8, angle: Math.PI / 2 - tilt, len: len, depth: fromCenter > 0.5 ? 4 : 3 });
-    }
-    return list;
-  }
-
-  function bottomOrigins() {
-    const list = [];
-    const rand = rng(31);
-    for (let i = 0; i <= 18; i++) {
-      const x = -40 + i * (1280 / 18) + (rand() - 0.5) * 40;
-      const fromCenter = Math.abs(x - 600) / 600;
-      const len = 30 + Math.pow(fromCenter, 1.4) * 150 + rand() * 30;
-      const tilt = (x < 600 ? 1 : -1) * (0.1 + fromCenter * 0.3);
-      list.push({ x: x, y: 268, angle: -Math.PI / 2 - tilt, len: len, depth: 3 });
-    }
-    return list;
-  }
-
-  drawFloral(document.getElementById("floral-top"), { seed: 42, origins: topOrigins() });
-  drawFloral(document.getElementById("floral-bottom"), { seed: 99, origins: bottomOrigins() });
+  openBtn.addEventListener("click", function () {
+    window.scrollTo(0, 0);
+    document.body.classList.remove("locked");
+    intro.classList.add("opened");
+    setTimeout(function () { inviteHero.classList.add("open"); }, 500);
+    setTimeout(function () { intro.classList.add("gone"); }, 1300);
+  });
 
   /* ---------- Countdown ---------- */
   const cd = {
