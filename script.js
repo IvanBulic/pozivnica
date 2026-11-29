@@ -34,7 +34,7 @@
     const height = printStrip.offsetHeight;
     await move(printStrip, -height - 4, 0);
     await wait(700);
-    move(printStrip, 0, Math.round(height * 13), "linear");
+    move(printStrip, 0, Math.round(height * 9), "linear");
   }
   printPhotos();
 
