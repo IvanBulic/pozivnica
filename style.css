@@ -44,7 +44,7 @@ img { display: block; }
 .container.narrow { width: min(640px, 92vw); }
 
 .gold-text {
-  background: linear-gradient(100deg, #8c6b3c 0%, #c9a96e 25%, #8f6e3f 45%, #dcc396 65%, #9a7843 85%);
+  background: linear-gradient(100deg, #6f5228 0%, #a98545 25%, #74572b 45%, #b8955a 65%, #7c5d2f 85%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
