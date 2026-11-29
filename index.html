@@ -88,44 +88,61 @@
   <!-- 1. INTRO: photobooth -->
   <section class="intro" id="intro" aria-label="Pozivnica">
     <svg class="motif motif-intro-tl" aria-hidden="true"><use href="#olive" /></svg>
-    <svg class="motif motif-intro-br" aria-hidden="true"><use href="#olive" /></svg>
-    <svg class="motif rose motif-intro-rose-l" aria-hidden="true"><use href="#rose" /></svg>
     <svg class="motif rose motif-intro-rose-r" aria-hidden="true"><use href="#rose" /></svg>
 
     <div class="intro-inner">
-      <h1 class="names gold-text">Anamarija <span class="amp">&amp;</span> Ivan</h1>
+      <header class="intro-head">
+        <h1 class="names gold-text">Anamarija <span class="amp">&amp;</span> Ivan</h1>
+        <p class="intro-date">24 · 04 · 2027</p>
+      </header>
 
-      <div class="booth">
-        <div class="booth-panel" aria-hidden="true">
-          <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
-          <span class="booth-label">Photos</span>
-          <div class="booth-slot"></div>
-        </div>
-        <div class="booth-window">
-          <div class="strip" id="print-strip">
-            <p class="strip-caption">A &amp; I · 24.04.2027</p>
-            <figure class="shot"><img src="images/4-prsten.jpg" alt="Anamarija rukom s prstenom pokriva lica" style="--pos: 50% 62%" /></figure>
-            <figure class="shot"><img src="images/3-ruka.jpg" alt="Anamarija pokazuje prsten s rukom u zraku" style="--pos: 50% 34%" /></figure>
-            <figure class="shot"><img src="images/2-poljubac.jpg" alt="Poljubac u čamcu" style="--pos: 50% 50%" /></figure>
-            <figure class="shot"><img src="images/1-prosnja.jpg" alt="Ivan kleči u čamcu i prosi Anamariju" style="--pos: 50% 45%" /></figure>
+      <div class="tray-wrap">
+        <div class="tray">
+          <div class="tray-inner">
+            <i class="wall wall-top" aria-hidden="true"></i>
+            <i class="wall wall-left" aria-hidden="true"></i>
+            <i class="wall wall-right" aria-hidden="true"></i>
+            <i class="wall wall-bottom" aria-hidden="true"></i>
+            <div class="tray-back">
+              <div class="strip" id="print-strip">
+                <figure class="shot"><img src="images/1-prosnja.jpg" alt="Ivan kleči u čamcu i prosi Anamariju" style="--pos: 50% 45%" /></figure>
+                <figure class="shot"><img src="images/2-poljubac.jpg" alt="Poljubac u čamcu" style="--pos: 50% 50%" /></figure>
+                <figure class="shot"><img src="images/3-ruka.jpg" alt="Anamarija pokazuje prsten s rukom u zraku" style="--pos: 50% 34%" /></figure>
+                <figure class="shot"><img src="images/4-prsten.jpg" alt="Anamarija rukom s prstenom pokriva lica" style="--pos: 50% 62%" /></figure>
+                <p class="strip-caption">A &amp; I · 24.04.2027</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <button type="button" class="btn btn-gold" id="open-invite">Otvori svoju pozivnicu</button>
+      <button type="button" class="btn btn-box" id="open-invite">Otvori svoju pozivnicu</button>
     </div>
   </section>
 
   <main id="main">
-    <!-- 2. Photobooth traka + kuverta -->
+    <!-- 2. Photobooth trake + kuverta -->
     <section class="invite-hero">
-      <div class="scene">
-        <div class="strip strip-static" aria-hidden="true">
+      <div class="collage">
+        <div class="strip strip-b" aria-hidden="true">
+          <figure class="shot"><img src="images/3-ruka.jpg" alt="" style="--pos: 50% 34%" /></figure>
+          <figure class="shot"><img src="images/1-prosnja.jpg" alt="" style="--pos: 50% 45%" /></figure>
+          <figure class="shot"><img src="images/4-prsten.jpg" alt="" style="--pos: 50% 62%" /></figure>
+          <figure class="shot"><img src="images/2-poljubac.jpg" alt="" style="--pos: 50% 50%" /></figure>
+          <p class="strip-caption">A &amp; I · 24.04.2027</p>
+        </div>
+        <div class="strip strip-a" aria-hidden="true">
           <figure class="shot"><img src="images/1-prosnja.jpg" alt="" style="--pos: 50% 45%" /></figure>
           <figure class="shot"><img src="images/2-poljubac.jpg" alt="" style="--pos: 50% 50%" /></figure>
           <figure class="shot"><img src="images/3-ruka.jpg" alt="" style="--pos: 50% 34%" /></figure>
           <figure class="shot"><img src="images/4-prsten.jpg" alt="" style="--pos: 50% 62%" /></figure>
           <p class="strip-caption">A &amp; I · 24.04.2027</p>
+        </div>
+
+        <div class="collage-title">
+          <p class="ct-script gold-text">Vjenčamo se</p>
+          <p class="ct-date">24.04.2027.</p>
+          <p class="ct-place">Metković</p>
         </div>
 
         <div class="envelope" id="envelope">
@@ -135,7 +152,6 @@
             <p class="card-save">Save our date</p>
             <p class="card-names">Anamarija &amp; Ivan</p>
             <p class="card-date">24 · 04 · 2027</p>
-            <p class="card-place">Metković</p>
           </div>
           <svg class="env-front" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
             <path d="M0 0 L150 112 L300 0 V200 H0 Z" class="env-pocket" />
@@ -145,7 +161,8 @@
         </div>
       </div>
 
-      <p class="scroll-cue">Pomaknite prema dolje<span aria-hidden="true"></span></p>
+      <p class="hero-note">Molimo potvrdite svoj dolazak do 1.4.2027.</p>
+      <a href="#rsvp" class="btn btn-dark">Potvrdi dolazak</a>
     </section>
 
     <!-- 3. Odbrojavanje -->
@@ -288,16 +305,10 @@
 
     <!-- 6. Završetak -->
     <footer class="finale">
-      <div class="finale-bg" aria-hidden="true">
-        <span>Anamarija</span><span>&amp; Ivan</span>
-      </div>
-      <svg class="motif motif-corner tl" aria-hidden="true"><use href="#olive" /></svg>
-      <svg class="motif motif-corner br" aria-hidden="true"><use href="#olive" /></svg>
+      <div class="finale-pattern" id="finale-pattern" aria-hidden="true"></div>
       <div class="finale-content reveal">
-        <div class="divider" aria-hidden="true">
-          <svg class="flip"><use href="#olive" /></svg><svg class="rose"><use href="#rose" /></svg><svg><use href="#olive" /></svg>
-        </div>
-        <p class="finale-msg">Najljepše trenutke želimo podijeliti s vama</p>
+        <p class="finale-msg">Najljepše trenutke<br />želimo podijeliti s vama</p>
+        <span class="finale-rule" aria-hidden="true"></span>
         <p class="finale-names gold-text">Anamarija &amp; Ivan</p>
         <p class="finale-date">24 · 04 · 2027</p>
       </div>

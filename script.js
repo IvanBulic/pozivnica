@@ -13,8 +13,6 @@
   const openBtn = document.getElementById("open-invite");
   const inviteHero = document.querySelector(".invite-hero");
 
-  function showOpenButton() { openBtn.classList.add("show"); }
-
   function imagesReady(imgs) {
     return Promise.race([
       Promise.all(imgs.map(function (img) {
@@ -24,34 +22,31 @@
     ]);
   }
 
-  function feed(y, ms) {
-    printStrip.style.transition = "transform " + ms + "ms linear";
-    printStrip.style.transform = "translateY(" + y + "px)";
-    return wait(ms);
-  }
-
   async function printPhotos() {
     if (reducedMotion) {
-      printStrip.style.transform = "none";
-      showOpenButton();
+      printShots.forEach(function (s) { s.classList.add("printed"); });
+      printStrip.classList.add("done");
       return;
     }
     await imagesReady(printShots.map(function (s) { return s.querySelector("img"); }));
+    await wait(900);
+    printStrip.style.transition = "transform 1.4s cubic-bezier(.3, .6, .3, 1)";
+    printStrip.style.transform = "none";
     await wait(1500);
-    setTimeout(showOpenButton, 7000);
-
-    // The strip feeds downward out of the slot, so the bottom photo emerges first.
-    const gap = parseFloat(getComputedStyle(printStrip).rowGap) || 0;
-    const shotsBottomUp = printShots.slice().reverse();
-    for (const shot of shotsBottomUp) {
-      await feed(-(shot.offsetTop - gap / 2), 1100);
-      await wait(280);
+    for (const shot of printShots) {
+      shot.classList.add("printed");
+      await wait(1150);
     }
-    await feed(0, 600);
-    printStrip.classList.add("dropped");
-    showOpenButton();
+    printStrip.classList.add("done");
   }
   printPhotos();
+
+  const finalePattern = document.getElementById("finale-pattern");
+  for (let i = 0; i < 18; i++) {
+    const row = document.createElement("div");
+    row.textContent = Array(8).fill("Anamarija & Ivan").join("   ·   ");
+    finalePattern.appendChild(row);
+  }
 
   openBtn.addEventListener("click", function () {
     window.scrollTo(0, 0);
