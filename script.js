@@ -32,20 +32,15 @@
     if (reducedMotion) return;
     await imagesReady(printShots.map(function (s) { return s.querySelector("img"); }));
 
-    // Each print emerges from the top slot, then glides down over the earlier ones to its place.
-    const stripTop = printStrip.offsetTop;
-    printShots.forEach(function (shot, i) {
-      shot.style.zIndex = i + 1;
-      move(shot, -(stripTop + shot.offsetTop + shot.offsetHeight), 0);
-    });
+    // The strip feeds down out of the top slot one frame at a time.
+    const gap = parseFloat(getComputedStyle(printStrip).rowGap) || 0;
+    await move(printStrip, -printStrip.offsetHeight, 0);
     await wait(900);
-    for (const shot of printShots) {
-      const travel = stripTop + shot.offsetTop;
-      await move(shot, -travel, 1000, "linear");
-      await wait(150);
-      await move(shot, 0, 450 + travel * 0.9, "cubic-bezier(.4, 0, .2, 1)");
-      await wait(250);
+    for (const shot of printShots.slice(1).reverse()) {
+      await move(printStrip, -(shot.offsetTop - gap / 2), 1000, "linear");
+      await wait(300);
     }
+    await move(printStrip, 0, 1000, "linear");
   }
   printPhotos();
 
