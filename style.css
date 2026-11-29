@@ -542,16 +542,18 @@ img { display: block; }
 .field.invalid input,
 .field.invalid select { border-color: #b4574f; background-color: #fdf6f5; }
 
-.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.choice { position: relative; cursor: pointer; }
+.choices { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(8px, 2.5vw, 12px); }
+.choice { position: relative; display: flex; cursor: pointer; }
 .field .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
 .choice span {
+  flex: 1;
   display: flex;
+  text-align: center;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 12px 14px;
-  font-size: 1.1rem;
+  gap: clamp(6px, 2vw, 10px);
+  padding: 12px clamp(6px, 2.5vw, 14px);
+  font-size: clamp(1rem, 4.4vw, 1.1rem);
   color: var(--ink);
   background: #fffdf9;
   border: 1px solid var(--line);
