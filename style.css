@@ -144,8 +144,8 @@ img { display: block; }
 .intro .names {
   font-family: var(--script);
   font-weight: 400;
-  font-size: clamp(2.3rem, 9vw, 4rem);
-  line-height: 1.2;
+  font-size: clamp(2.1rem, 8.4vw, 3.6rem);
+  line-height: 1.15;
   white-space: nowrap;
   margin: 0;
   padding: 0 .2em;
@@ -184,7 +184,7 @@ img { display: block; }
   background: #8d8882;
   box-shadow: inset 0 0 0 1px rgba(0,0,0,.7);
 }
-.wall { --d: 5cqw; position: absolute; inset: 0; }
+.wall { --d: 4cqw; position: absolute; inset: 0; }
 .wall-top {
   clip-path: polygon(0 0, 100% 0, calc(100% - var(--d)) var(--d), var(--d) var(--d));
   background: linear-gradient(180deg, #1b1917, #4b4742);
@@ -203,7 +203,7 @@ img { display: block; }
 }
 .tray-back {
   position: absolute;
-  inset: 5cqw;
+  inset: 4cqw;
   container-type: size;
   overflow: hidden;
   display: flex;
@@ -213,7 +213,7 @@ img { display: block; }
   box-shadow: inset 0 12px 16px -8px rgba(0,0,0,.5), inset 0 -2px 4px rgba(255,255,255,.4);
 }
 .tray-back .strip {
-  --fw: min(calc((100cqh - 6px) / 4.47), calc(100cqw * .8 / 1.18));
+  --fw: min(calc((100cqh - 4px) / 4.46), calc(100cqw * .84 / 1.18));
   box-shadow: 0 1px 1px rgba(0,0,0,.2), 0 8px 16px -4px rgba(0,0,0,.4);
   transform: translateY(-101%);
 }
@@ -282,19 +282,19 @@ img { display: block; }
 }
 .collage {
   position: relative;
-  width: min(600px, 94vw, 82svh);
-  aspect-ratio: 100 / 106;
+  width: min(640px, 96vw, 74svh);
+  aspect-ratio: 100 / 116;
   container-type: inline-size;
 }
 .collage .strip { position: absolute; }
-.strip-a { --fw: 21cqw; left: 2cqw; top: 4cqw; z-index: 3; transform: rotate(-3deg); }
-.strip-b { --fw: 19cqw; left: 25cqw; top: 0; z-index: 2; transform: rotate(6deg); }
+.strip-a { --fw: 23.5cqw; left: 1cqw; top: 5cqw; z-index: 3; transform: rotate(-3deg); }
+.strip-b { --fw: 21.5cqw; left: 30cqw; top: 0; z-index: 2; transform: rotate(6deg); }
 .collage .envelope {
-  --ew: 66cqw;
+  --ew: 56cqw;
   position: absolute;
   z-index: 4;
   right: 0;
-  top: 22cqw;
+  top: 50cqw;
   transform: rotate(-4deg);
 }
 
