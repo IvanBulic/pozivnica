@@ -32,11 +32,12 @@ body {
   width: 148mm;
   height: 210mm;
   margin: 10mm auto;
-  padding: 20mm 16mm 16mm;
+  padding: 16mm;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: space-evenly;
   text-align: center;
   background-color: var(--paper);
   background-image:
@@ -74,6 +75,7 @@ body {
 .flip { transform: scaleX(-1); }
 
 /* ---------- Prednja strana ---------- */
+.group { display: flex; flex-direction: column; align-items: center; }
 .olive-top { width: 46mm; margin-bottom: 7mm; }
 
 .eyebrow {
@@ -87,16 +89,16 @@ body {
 }
 
 .names {
-  margin: 7mm 0 4mm;
+  margin: 0 0 4mm;
   font-family: var(--script);
   font-weight: 400;
-  font-size: 40pt;
+  font-size: 48pt;
   line-height: 1.05;
   display: flex;
   flex-direction: column;
   padding: 0 4mm;
 }
-.names .amp { font-size: 34pt; line-height: 1; margin: -1mm 0 1mm; }
+.names .amp { font-size: 38pt; line-height: 1; margin: -1mm 0 1mm; }
 
 .rule { width: 22mm; height: .3mm; background: var(--gold-light); margin: 2mm 0 6mm; }
 
@@ -107,8 +109,8 @@ body {
   color: var(--muted);
 }
 .date {
-  margin: 1mm 0;
-  font-size: 22pt;
+  margin: 0;
+  font-size: 25pt;
   font-weight: 500;
   letter-spacing: .14em;
   color: var(--gold-dark);
@@ -129,10 +131,9 @@ body {
 }
 .place em { color: var(--muted); }
 
-.rose-bottom { width: 11mm; margin-top: auto; }
+.rose-bottom { width: 11mm; }
 
 /* ---------- Stražnja strana ---------- */
-.back { padding-top: 18mm; }
 
 .title {
   margin: 0 0 6mm;
@@ -148,21 +149,21 @@ body {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 5mm;
+  gap: 6mm;
 }
 .program li { display: flex; flex-direction: column; align-items: center; }
-.p-time { font-size: 10pt; font-weight: 600; letter-spacing: .22em; color: var(--gold); }
+.p-time { font-size: 10.5pt; font-weight: 600; letter-spacing: .22em; color: var(--gold); }
 .p-name {
-  font-size: 12pt;
+  font-size: 13pt;
   font-weight: 600;
   letter-spacing: .24em;
   text-transform: uppercase;
   color: var(--ink);
   margin-top: .5mm;
 }
-.p-place { font-size: 11pt; font-style: italic; color: var(--muted); }
+.p-place { font-size: 11.5pt; font-style: italic; color: var(--muted); }
 
-.divider { display: flex; align-items: center; justify-content: center; gap: 1mm; margin: 7mm 0 5mm; }
+.divider { display: flex; align-items: center; justify-content: center; gap: 1mm; margin: 0 0 5mm; }
 .divider .motif:not(.rose) { width: 24mm; }
 .divider .rose { width: 7mm; }
 
@@ -191,7 +192,7 @@ body {
   color: var(--gold);
 }
 
-.qr-block { display: flex; align-items: center; gap: 4mm; margin-top: 7mm; text-align: left; }
+.qr-block { display: flex; align-items: center; gap: 4mm; text-align: left; }
 .qr {
   width: 20mm;
   height: 20mm;
@@ -202,7 +203,7 @@ body {
 .qr-block p { margin: 0; font-size: 9.5pt; line-height: 1.45; font-style: italic; color: var(--muted); }
 
 .sign {
-  margin: auto 0 0;
+  margin: 0;
   font-family: var(--script);
   font-size: 17pt;
   line-height: 1.3;

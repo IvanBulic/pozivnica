@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="print.css?v=2" />
+  <link rel="stylesheet" href="print.css?v=4" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -80,10 +80,12 @@
   <!-- Prednja strana -->
   <section class="page front">
     <div class="frame"></div>
-    <svg class="motif olive-top"><use href="#olive" /></svg>
+    <div class="group">
+      <svg class="motif olive-top"><use href="#olive" /></svg>
+      <p class="eyebrow">S radošću vas pozivamo<br />na naše vjenčanje</p>
+    </div>
 
-    <p class="eyebrow">S radošću vas pozivamo<br />na naše vjenčanje</p>
-
+    <div class="group">
     <h1 class="names gold-text">
       <span>Anamarija</span>
       <span class="amp">&amp;</span>
@@ -92,11 +94,8 @@
 
     <span class="rule"></span>
 
-    <p class="day">subota</p>
     <p class="date">24 · 04 · 2027</p>
-    <p class="time">u 17 sati</p>
-
-    <p class="place">Crkva sv. Franje Asiškog na Kladi<br /><em>Metković</em></p>
+    </div>
 
     <svg class="motif rose rose-bottom"><use href="#rose" /></svg>
   </section>
@@ -104,8 +103,6 @@
   <!-- Stražnja strana -->
   <section class="page back">
     <div class="frame"></div>
-
-    <h2 class="title gold-text">Program dana</h2>
 
     <ol class="program">
       <li>
@@ -125,6 +122,7 @@
       </li>
     </ol>
 
+    <div class="group">
     <div class="divider"><svg class="motif flip"><use href="#olive" /></svg><svg class="motif rose"><use href="#rose" /></svg><svg class="motif"><use href="#olive" /></svg></div>
 
     <p class="rsvp">Molimo potvrdite svoj dolazak do</p>
@@ -133,6 +131,7 @@
     <div class="contacts">
       <p><span>Anamarija</span>091 563 5754</p>
       <p><span>Ivan</span>091 943 7638</p>
+    </div>
     </div>
 
     <div class="qr-block">
