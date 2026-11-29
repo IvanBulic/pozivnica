@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pozivnica za ispis · Anamarija &amp; Ivan</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="print.css?v=2" />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="emboss" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+        <feComponentTransfer in="SourceAlpha" result="shape"><feFuncA type="linear" slope="12" /></feComponentTransfer>
+        <feGaussianBlur in="shape" stdDeviation=".6" result="soft" />
+        <feOffset in="soft" dx="1.1" dy="1.1" result="down" />
+        <feOffset in="soft" dx="-1.1" dy="-1.1" result="up" />
+        <feComposite in="shape" in2="down" operator="out" result="lightEdge" />
+        <feComposite in="shape" in2="up" operator="out" result="darkEdge" />
+        <feFlood flood-color="#ffffff" flood-opacity=".95" /><feComposite in2="lightEdge" operator="in" result="light" />
+        <feFlood flood-color="#6f5533" flood-opacity=".42" /><feComposite in2="darkEdge" operator="in" result="dark" />
+        <feFlood flood-color="#ffffff" flood-opacity=".08" /><feComposite in2="shape" operator="in" result="face" />
+        <feGaussianBlur in="shape" stdDeviation="1.6" />
+        <feOffset dx="1.6" dy="2.2" result="castBlur" />
+        <feFlood flood-color="#6f5533" flood-opacity=".22" /><feComposite in2="castBlur" operator="in" />
+        <feComposite in2="shape" operator="out" result="cast" />
+        <feMerge>
+          <feMergeNode in="cast" /><feMergeNode in="face" /><feMergeNode in="dark" /><feMergeNode in="light" />
+        </feMerge>
+      </filter>
+
+      <g id="leaf">
+        <path d="M0 -.7 C8 -7.5 22 -7.5 33 -.7 Z" />
+        <path d="M0 .7 C8 7.5 22 7.5 33 .7 Z" />
+      </g>
+
+      <symbol id="olive" viewBox="-6 -10 214 96">
+        <g filter="url(#emboss)" fill="#000">
+          <g fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round">
+            <path d="M4 62 C50 52 110 42 196 18" />
+            <path d="M60 53 q4 6 3 9" /><path d="M112 43 q3 6 1 9" /><path d="M147 34 q5 5 4 8" />
+          </g>
+          <use href="#leaf" transform="translate(26 57) rotate(-58)" />
+          <use href="#leaf" transform="translate(40 55) rotate(28)" />
+          <use href="#leaf" transform="translate(72 49) rotate(-52)" />
+          <use href="#leaf" transform="translate(88 46) rotate(22)" />
+          <use href="#leaf" transform="translate(120 39) rotate(-55)" />
+          <use href="#leaf" transform="translate(134 35) rotate(18)" />
+          <use href="#leaf" transform="translate(162 28) rotate(-50)" />
+          <use href="#leaf" transform="translate(172 25) rotate(10)" />
+          <use href="#leaf" transform="translate(186 21) rotate(-22) scale(.8)" />
+          <ellipse cx="63" cy="67" rx="5" ry="6.6" transform="rotate(-15 63 67)" />
+          <ellipse cx="113" cy="57" rx="5" ry="6.6" transform="rotate(10 113 57)" />
+          <ellipse cx="151" cy="47" rx="4.6" ry="6" transform="rotate(-20 151 47)" />
+        </g>
+      </symbol>
+
+      <symbol id="rose" viewBox="0 0 100 132">
+        <g filter="url(#emboss)">
+          <g fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M51 44c-3-3-9-1-8 4 1 5 9 6 12 1 3-6-2-13-10-12-9 1-14 10-11 18 3 9 16 11 23 4 6-7 4-19-4-24" />
+            <path d="M37 47c-9 2-13 12-9 21 4 10 17 15 28 12 11-3 18-13 16-24-1-6-5-11-10-13" />
+            <path d="M34 42c-6-8-2-19 8-22 7-2 13 1 15 6" />
+            <path d="M55 24c8-5 19 0 20 10 1 6-2 10-5 13" />
+            <path d="M28 66c-6 9-2 20 9 24 12 4 27 2 35-8 6-8 6-18 1-26" />
+            <path d="M50 92c1 12 0 22-4 34" />
+          </g>
+          <g fill="#000">
+            <path d="M47 104c-10-7-22-5-28 3 10 5 21 4 28-3Z" />
+            <path d="M50 112c9-7 21-7 28 0-9 5-20 5-28 0Z" />
+          </g>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Prednja strana -->
+  <section class="page front">
+    <div class="frame"></div>
+    <svg class="motif olive-top"><use href="#olive" /></svg>
+
+    <p class="eyebrow">S radošću vas pozivamo<br />na naše vjenčanje</p>
+
+    <h1 class="names gold-text">
+      <span>Anamarija</span>
+      <span class="amp">&amp;</span>
+      <span>Ivan</span>
+    </h1>
+
+    <span class="rule"></span>
+
+    <p class="day">subota</p>
+    <p class="date">24 · 04 · 2027</p>
+    <p class="time">u 17 sati</p>
+
+    <p class="place">Crkva sv. Franje Asiškog na Kladi<br /><em>Metković</em></p>
+
+    <svg class="motif rose rose-bottom"><use href="#rose" /></svg>
+  </section>
+
+  <!-- Stražnja strana -->
+  <section class="page back">
+    <div class="frame"></div>
+
+    <h2 class="title gold-text">Program dana</h2>
+
+    <ol class="program">
+      <li>
+        <span class="p-time">15:00</span>
+        <span class="p-name">Okupljanje</span>
+        <span class="p-place">Ulica Petra Krešimira IV 273, Metković</span>
+      </li>
+      <li>
+        <span class="p-time">17:00</span>
+        <span class="p-name">Vjenčanje</span>
+        <span class="p-place">Crkva sv. Franje Asiškog na Kladi, Metković</span>
+      </li>
+      <li>
+        <span class="p-time">19:30</span>
+        <span class="p-name">Svečana večera</span>
+        <span class="p-place">Svadbeni salon Dalmata, Gabela Polje</span>
+      </li>
+    </ol>
+
+    <div class="divider"><svg class="motif flip"><use href="#olive" /></svg><svg class="motif rose"><use href="#rose" /></svg><svg class="motif"><use href="#olive" /></svg></div>
+
+    <p class="rsvp">Molimo potvrdite svoj dolazak do</p>
+    <p class="rsvp-date">1.4.2027.</p>
+
+    <div class="contacts">
+      <p><span>Anamarija</span>091 563 5754</p>
+      <p><span>Ivan</span>091 943 7638</p>
+    </div>
+
+    <div class="qr-block">
+      <img class="qr" src="images/qr.svg" alt="QR kod digitalne pozivnice" />
+      <p>Skenirajte za digitalnu pozivnicu<br />i potvrdu dolaska</p>
+    </div>
+
+    <p class="sign gold-text">Anamarija &amp; Ivan</p>
+  </section>
+</body>
+</html>
