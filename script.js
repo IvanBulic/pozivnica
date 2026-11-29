@@ -84,7 +84,7 @@
 
   /* ---------- RSVP form ---------- */
   const form = document.getElementById("rsvp-form");
-  const dolazak = document.getElementById("dolazak");
+  const dolazakField = document.getElementById("dolazak-field");
   const smjestaj = document.getElementById("smjestaj");
   const brojPratnje = document.getElementById("broj-pratnje");
   const attendingFields = document.getElementById("attending-fields");
@@ -94,9 +94,10 @@
   const thankYou = document.getElementById("thank-you");
   const thankYouText = document.getElementById("thank-you-text");
 
-  function isAttending() { return dolazak.value === "Dolazim"; }
+  function isAttending() { return form.elements.dolazak.value === "Dolazim"; }
 
-  dolazak.addEventListener("change", function () {
+  dolazakField.addEventListener("change", function () {
+    dolazakField.classList.remove("invalid");
     attendingFields.classList.toggle("open", isAttending());
     smjestaj.required = isAttending();
   });
@@ -125,7 +126,8 @@
   });
 
   function validate() {
-    let ok = true;
+    let ok = form.elements.dolazak.value !== "";
+    dolazakField.classList.toggle("invalid", !ok);
     form.querySelectorAll("input[required], select[required]").forEach(function (input) {
       const hidden = !isAttending() && attendingFields.contains(input);
       const valid = hidden || input.value.trim() !== "";
