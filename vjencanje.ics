@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Anamarija i Ivan//Pozivnica//HR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:vjencanje-anamarija-ivan-20270424@ivanbulic.github.io
+DTSTAMP:20261129T120000Z
+DTSTART:20270424T130000Z
+DTEND:20270425T020000Z
+SUMMARY:Vjenčanje Anamarije i Ivana
+LOCATION:Crkva sv. Franje Asiškog na Kladi\, Metković
+DESCRIPTION:15:00 Okupljanje – Ulica Petra Krešimira IV 273\, Metković\
+ n17:00 Vjenčanje – Crkva sv. Franje Asiškog na Kladi\, Metković\n19:3
+ 0 Svečana večera – Svadbeni salon Dalmata\, Gabela Polje\n\nhttps://iv
+ anbulic.github.io/pozivnica/
+URL:https://ivanbulic.github.io/pozivnica/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Sutra je vjenčanje Anamarije i Ivana
+END:VALARM
+END:VEVENT
+END:VCALENDAR

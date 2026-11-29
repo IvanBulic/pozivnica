@@ -463,8 +463,8 @@ img { display: block; }
 .cd-item small { text-transform: uppercase; letter-spacing: .22em; font-size: .72rem; color: var(--muted); }
 
 /* Program */
-.events { display: flex; justify-content: center; gap: 28px; }
-.event { position: relative; flex: 1; max-width: 380px; padding: 70px 28px 36px; }
+.events { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; }
+.event { position: relative; flex: 1 1 260px; max-width: 360px; padding: 70px 28px 36px; }
 .event-motif { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); width: 120px; }
 .event-motif.rose { width: 40px; top: 8px; }
 .event-time { letter-spacing: .2em; color: var(--gold); font-weight: 600; margin: 0; }
@@ -615,3 +615,7 @@ img { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+.calendar-add { margin-top: 2.4rem; }
+.calendar-label { margin: 0 0 .9rem; letter-spacing: .14em; text-transform: uppercase; font-size: .78rem; color: var(--muted); }
+.calendar-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
