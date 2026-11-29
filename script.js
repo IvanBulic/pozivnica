@@ -2,7 +2,6 @@
   "use strict";
 
   const WEDDING_DATE = new Date("2027-04-24T15:00:00+02:00");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
@@ -29,18 +28,13 @@
   }
 
   async function printPhotos() {
-    if (reducedMotion) return;
     await imagesReady(printShots.map(function (s) { return s.querySelector("img"); }));
 
-    // The strip feeds down out of the top slot one frame at a time.
-    const gap = parseFloat(getComputedStyle(printStrip).rowGap) || 0;
-    await move(printStrip, -printStrip.offsetHeight, 0);
-    await wait(900);
-    for (const shot of printShots.slice(1).reverse()) {
-      await move(printStrip, -(shot.offsetTop - gap / 2), 1000, "linear");
-      await wait(300);
-    }
-    await move(printStrip, 0, 1000, "linear");
+    // The strip feeds down out of the top slot at a steady printer speed, so its bottom frame emerges first.
+    const height = printStrip.offsetHeight;
+    await move(printStrip, -height - 4, 0);
+    await wait(700);
+    move(printStrip, 0, Math.round(height * 13), "linear");
   }
   printPhotos();
 
