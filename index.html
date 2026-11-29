@@ -18,16 +18,39 @@
 </head>
 <body class="locked">
 
-  <!-- Motivi: maslina i ruža -->
+  <!-- Reljefni motivi: maslina i ruža -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <path id="leaf" d="M0 0 C8 -6.5 22 -6.5 32 0 C22 6.5 8 6.5 0 0 Z" />
-      <symbol id="olive" viewBox="0 0 200 80">
-        <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
-          <path d="M4 62 C50 52 110 42 196 18" />
-          <path d="M60 52 q4 6 3 10" /><path d="M112 42 q3 6 1 10" /><path d="M146 33 q5 5 4 10" />
-        </g>
-        <g fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1">
+      <filter id="emboss" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+        <feComponentTransfer in="SourceAlpha" result="shape"><feFuncA type="linear" slope="12" /></feComponentTransfer>
+        <feGaussianBlur in="shape" stdDeviation=".6" result="soft" />
+        <feOffset in="soft" dx="1.1" dy="1.1" result="down" />
+        <feOffset in="soft" dx="-1.1" dy="-1.1" result="up" />
+        <feComposite in="shape" in2="down" operator="out" result="lightEdge" />
+        <feComposite in="shape" in2="up" operator="out" result="darkEdge" />
+        <feFlood flood-color="#ffffff" flood-opacity=".95" /><feComposite in2="lightEdge" operator="in" result="light" />
+        <feFlood flood-color="#6f5533" flood-opacity=".42" /><feComposite in2="darkEdge" operator="in" result="dark" />
+        <feFlood flood-color="#ffffff" flood-opacity=".08" /><feComposite in2="shape" operator="in" result="face" />
+        <feGaussianBlur in="shape" stdDeviation="1.6" />
+        <feOffset dx="1.6" dy="2.2" result="castBlur" />
+        <feFlood flood-color="#6f5533" flood-opacity=".22" /><feComposite in2="castBlur" operator="in" />
+        <feComposite in2="shape" operator="out" result="cast" />
+        <feMerge>
+          <feMergeNode in="cast" /><feMergeNode in="face" /><feMergeNode in="dark" /><feMergeNode in="light" />
+        </feMerge>
+      </filter>
+
+      <g id="leaf">
+        <path d="M0 -.7 C8 -7.5 22 -7.5 33 -.7 Z" />
+        <path d="M0 .7 C8 7.5 22 7.5 33 .7 Z" />
+      </g>
+
+      <symbol id="olive" viewBox="-6 -10 214 96">
+        <g filter="url(#emboss)" fill="#000">
+          <g fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round">
+            <path d="M4 62 C50 52 110 42 196 18" />
+            <path d="M60 53 q4 6 3 9" /><path d="M112 43 q3 6 1 9" /><path d="M147 34 q5 5 4 8" />
+          </g>
           <use href="#leaf" transform="translate(26 57) rotate(-58)" />
           <use href="#leaf" transform="translate(40 55) rotate(28)" />
           <use href="#leaf" transform="translate(72 49) rotate(-52)" />
@@ -37,58 +60,59 @@
           <use href="#leaf" transform="translate(162 28) rotate(-50)" />
           <use href="#leaf" transform="translate(172 25) rotate(10)" />
           <use href="#leaf" transform="translate(186 21) rotate(-22) scale(.8)" />
-        </g>
-        <g fill="currentColor" fill-opacity=".35" stroke="currentColor" stroke-width="1">
-          <ellipse cx="64" cy="66" rx="4.6" ry="6" transform="rotate(-15 64 66)" />
-          <ellipse cx="113" cy="56" rx="4.6" ry="6" transform="rotate(10 113 56)" />
-          <ellipse cx="151" cy="47" rx="4.2" ry="5.6" transform="rotate(-20 151 47)" />
+          <ellipse cx="63" cy="67" rx="5" ry="6.6" transform="rotate(-15 63 67)" />
+          <ellipse cx="113" cy="57" rx="5" ry="6.6" transform="rotate(10 113 57)" />
+          <ellipse cx="151" cy="47" rx="4.6" ry="6" transform="rotate(-20 151 47)" />
         </g>
       </symbol>
-      <symbol id="rose" viewBox="0 0 100 130">
-        <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M51 44c-3-3-9-1-8 4 1 5 9 6 12 1 3-6-2-13-10-12-9 1-14 10-11 18 3 9 16 11 23 4 6-7 4-19-4-24" />
-          <path d="M37 47c-9 2-13 12-9 21 4 10 17 15 28 12 11-3 18-13 16-24-1-6-5-11-10-13" />
-          <path d="M34 42c-6-8-2-19 8-22 7-2 13 1 15 6" />
-          <path d="M55 24c8-5 19 0 20 10 1 6-2 10-5 13" />
-          <path d="M28 66c-6 9-2 20 9 24 12 4 27 2 35-8 6-8 6-18 1-26" />
-          <path d="M50 92c1 12 0 22-4 34" />
-          <path d="M48 104c-10-6-22-4-28 4 10 4 21 3 28-4Z" fill="currentColor" fill-opacity=".14" />
-          <path d="M49 112c9-7 21-7 28 0-9 5-20 5-28 0Z" fill="currentColor" fill-opacity=".14" />
-          <path d="M22 108q12-2 26-4M77 112q-14-1-28 0" stroke-width=".7" />
+
+      <symbol id="rose" viewBox="0 0 100 132">
+        <g filter="url(#emboss)">
+          <g fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M51 44c-3-3-9-1-8 4 1 5 9 6 12 1 3-6-2-13-10-12-9 1-14 10-11 18 3 9 16 11 23 4 6-7 4-19-4-24" />
+            <path d="M37 47c-9 2-13 12-9 21 4 10 17 15 28 12 11-3 18-13 16-24-1-6-5-11-10-13" />
+            <path d="M34 42c-6-8-2-19 8-22 7-2 13 1 15 6" />
+            <path d="M55 24c8-5 19 0 20 10 1 6-2 10-5 13" />
+            <path d="M28 66c-6 9-2 20 9 24 12 4 27 2 35-8 6-8 6-18 1-26" />
+            <path d="M50 92c1 12 0 22-4 34" />
+          </g>
+          <g fill="#000">
+            <path d="M47 104c-10-7-22-5-28 3 10 5 21 4 28-3Z" />
+            <path d="M50 112c9-7 21-7 28 0-9 5-20 5-28 0Z" />
+          </g>
         </g>
       </symbol>
     </defs>
   </svg>
 
-  <!-- 1. INTRO: photobooth ispis -->
+  <!-- 1. INTRO: photobooth -->
   <section class="intro" id="intro" aria-label="Pozivnica">
     <svg class="motif motif-intro-tl" aria-hidden="true"><use href="#olive" /></svg>
     <svg class="motif motif-intro-br" aria-hidden="true"><use href="#olive" /></svg>
-    <svg class="motif rose motif-intro-rose" aria-hidden="true"><use href="#rose" /></svg>
+    <svg class="motif rose motif-intro-rose-l" aria-hidden="true"><use href="#rose" /></svg>
+    <svg class="motif rose motif-intro-rose-r" aria-hidden="true"><use href="#rose" /></svg>
 
     <div class="intro-inner">
+      <h1 class="names gold-text">Anamarija <span class="amp">&amp;</span> Ivan</h1>
+
       <div class="booth">
+        <div class="booth-panel" aria-hidden="true">
+          <i class="screw tl"></i><i class="screw tr"></i><i class="screw bl"></i><i class="screw br"></i>
+          <span class="booth-label">Photos</span>
+          <div class="booth-slot"></div>
+        </div>
         <div class="booth-window">
           <div class="strip" id="print-strip">
-            <figure class="shot"><img src="images/1-prosnja.jpg" alt="Ivan kleči u čamcu i prosi Anamariju" style="--pos: 50% 45%" /></figure>
-            <figure class="shot"><img src="images/2-poljubac.jpg" alt="Poljubac u čamcu" style="--pos: 50% 50%" /></figure>
-            <figure class="shot"><img src="images/3-ruka.jpg" alt="Anamarija pokazuje prsten s rukom u zraku" style="--pos: 50% 34%" /></figure>
-            <figure class="shot"><img src="images/4-prsten.jpg" alt="Anamarija rukom s prstenom pokriva lica" style="--pos: 50% 62%" /></figure>
             <p class="strip-caption">A &amp; I · 24.04.2027</p>
+            <figure class="shot"><img src="images/4-prsten.jpg" alt="Anamarija rukom s prstenom pokriva lica" style="--pos: 50% 62%" /></figure>
+            <figure class="shot"><img src="images/3-ruka.jpg" alt="Anamarija pokazuje prsten s rukom u zraku" style="--pos: 50% 34%" /></figure>
+            <figure class="shot"><img src="images/2-poljubac.jpg" alt="Poljubac u čamcu" style="--pos: 50% 50%" /></figure>
+            <figure class="shot"><img src="images/1-prosnja.jpg" alt="Ivan kleči u čamcu i prosi Anamariju" style="--pos: 50% 45%" /></figure>
           </div>
         </div>
-        <div class="booth-slot" aria-hidden="true"></div>
       </div>
 
-      <div class="intro-text">
-        <p class="eyebrow">Pozivnica za vjenčanje</p>
-        <h1 class="names gold-text">
-          <span>Anamarija</span>
-          <span class="amp">&amp;</span>
-          <span>Ivan</span>
-        </h1>
-        <button type="button" class="btn btn-gold" id="open-invite">Otvori svoju pozivnicu</button>
-      </div>
+      <button type="button" class="btn btn-gold" id="open-invite">Otvori svoju pozivnicu</button>
     </div>
   </section>
 
@@ -108,7 +132,7 @@
           <div class="env-flap" aria-hidden="true"></div>
           <div class="env-back" aria-hidden="true"></div>
           <div class="env-card">
-            <p class="card-save">Save the date</p>
+            <p class="card-save">Save our date</p>
             <p class="card-names">Anamarija &amp; Ivan</p>
             <p class="card-date">24 · 04 · 2027</p>
             <p class="card-place">Metković</p>
@@ -267,6 +291,8 @@
       <div class="finale-bg" aria-hidden="true">
         <span>Anamarija</span><span>&amp; Ivan</span>
       </div>
+      <svg class="motif motif-corner tl" aria-hidden="true"><use href="#olive" /></svg>
+      <svg class="motif motif-corner br" aria-hidden="true"><use href="#olive" /></svg>
       <div class="finale-content reveal">
         <div class="divider" aria-hidden="true">
           <svg class="flip"><use href="#olive" /></svg><svg class="rose"><use href="#rose" /></svg><svg><use href="#olive" /></svg>

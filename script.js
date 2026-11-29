@@ -24,27 +24,31 @@
     ]);
   }
 
+  function feed(y, ms) {
+    printStrip.style.transition = "transform " + ms + "ms linear";
+    printStrip.style.transform = "translateY(" + y + "px)";
+    return wait(ms);
+  }
+
   async function printPhotos() {
     if (reducedMotion) {
-      printShots.forEach(function (s) { s.classList.add("developed"); });
       printStrip.style.transform = "none";
       showOpenButton();
       return;
     }
     await imagesReady(printShots.map(function (s) { return s.querySelector("img"); }));
-    await wait(700);
-    setTimeout(showOpenButton, 4200);
+    await wait(1500);
+    setTimeout(showOpenButton, 7000);
 
-    const height = printStrip.offsetHeight;
+    // The strip feeds downward out of the slot, so the bottom photo emerges first.
     const gap = parseFloat(getComputedStyle(printStrip).rowGap) || 0;
-    for (const shot of printShots) {
-      const revealed = shot.offsetTop + shot.offsetHeight + gap / 2;
-      printStrip.style.transform = "translateY(" + (height - revealed) + "px)";
-      await wait(900);
-      shot.classList.add("developed");
-      await wait(650);
+    const shotsBottomUp = printShots.slice().reverse();
+    for (const shot of shotsBottomUp) {
+      await feed(-(shot.offsetTop - gap / 2), 1100);
+      await wait(280);
     }
-    printStrip.style.transform = "translateY(0)";
+    await feed(0, 600);
+    printStrip.classList.add("dropped");
     showOpenButton();
   }
   printPhotos();
