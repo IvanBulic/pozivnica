@@ -30,11 +30,22 @@
   async function printPhotos() {
     await imagesReady(printShots.map(function (s) { return s.querySelector("img"); }));
 
-    // The strip feeds down out of the top slot at a steady printer speed, so its bottom frame emerges first.
+    // The strip feeds down out of the top slot, so its bottom frame emerges first; it eases at every frame boundary.
     const height = printStrip.offsetHeight;
-    await move(printStrip, -height - 4, 0);
+    const start = -height - 4;
+    await move(printStrip, start, 0);
     await wait(700);
-    move(printStrip, 0, Math.round(height * 9), "linear");
+    const stops = [start].concat(printShots.slice(1).reverse().map(function (s) { return -s.offsetTop; }), [0]);
+    const keyframes = stops.map(function (y) {
+      return {
+        transform: "translateY(" + y + "px)",
+        offset: (y - start) / -start,
+        easing: "cubic-bezier(.4, .15, .6, .85)"
+      };
+    });
+    printStrip.style.transition = "none";
+    const feed = printStrip.animate(keyframes, { duration: Math.round(height * 9), fill: "forwards" });
+    feed.onfinish = function () { printStrip.style.transform = "none"; feed.cancel(); };
   }
   printPhotos();
 
