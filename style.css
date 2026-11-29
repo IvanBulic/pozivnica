@@ -312,37 +312,28 @@ img { display: block; }
 .collage .strip { position: absolute; }
 .strip-a { --fw: 17.5cqw; left: 3cqw; top: 5cqw; z-index: 3; transform: rotate(-3deg); }
 .strip-b { --fw: 15.5cqw; left: 24cqw; top: 1cqw; z-index: 2; transform: rotate(6deg); }
-.collage-title {
-  position: absolute;
-  z-index: 1;
-  right: 1cqw;
-  top: 9cqw;
-  width: 52cqw;
-  text-align: center;
-}
-.ct-script {
-  font-family: var(--script);
-  font-size: 11cqw;
-  line-height: 1.2;
-  margin: 0;
-  padding: 0 .15em;
-}
-.ct-date { margin: 1cqw 0 0; font-size: 6cqw; font-weight: 500; letter-spacing: .08em; color: var(--gold-dark); line-height: 1.1; }
-.ct-place { margin: .8cqw 0 0; font-style: italic; font-size: 3.6cqw; color: var(--muted); }
 .collage .envelope {
-  --ew: 63cqw;
+  --ew: 66cqw;
   position: absolute;
   z-index: 4;
   right: 0;
-  top: 36cqw;
+  top: 22cqw;
   transform: rotate(-4deg);
 }
 
 .hero-note {
-  margin: 8px 0 18px;
-  font-size: .95rem;
+  margin: 10px 0 20px;
+  font-size: 1.05rem;
   letter-spacing: .08em;
   color: var(--muted);
+}
+.hero-note strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 1.7rem;
+  font-weight: 500;
+  letter-spacing: .1em;
+  color: var(--gold-dark);
 }
 .btn-dark {
   padding: 1.05em 2.6em;
@@ -357,7 +348,7 @@ img { display: block; }
   position: relative;
   width: var(--ew);
   aspect-ratio: 3 / 2;
-  margin-top: calc(var(--ew) * .42);
+  margin-top: calc(var(--ew) * .5);
   container-type: inline-size;
   flex: none;
 }
@@ -384,9 +375,9 @@ img { display: block; }
   z-index: 2;
   left: 5%;
   right: 5%;
-  top: -42%;
-  height: 130%;
-  padding: 6cqw 6cqw 0;
+  top: -50%;
+  height: 138%;
+  padding: 5cqw 5cqw 0;
   text-align: center;
   background-color: var(--ivory);
   background-image: var(--noise);
@@ -403,7 +394,7 @@ img { display: block; }
 }
 .card-save {
   font-family: var(--script);
-  font-size: 11cqw;
+  font-size: 13cqw;
   line-height: 1.15;
   margin: 0;
   color: var(--gold-dark);
@@ -412,13 +403,13 @@ img { display: block; }
   margin: 1cqw 0 0;
   text-transform: uppercase;
   letter-spacing: .22em;
-  font-size: 3.6cqw;
+  font-size: 4.4cqw;
   font-weight: 500;
   color: var(--ink);
 }
 .card-date {
   margin: 1.2cqw 0 0;
-  font-size: 5.4cqw;
+  font-size: 6.6cqw;
   font-weight: 500;
   letter-spacing: .14em;
   color: var(--gold-dark);
@@ -426,7 +417,7 @@ img { display: block; }
 .card-place {
   margin: .4cqw 0 0;
   font-style: italic;
-  font-size: 3.6cqw;
+  font-size: 4.4cqw;
   color: var(--muted);
 }
 .env-front {
