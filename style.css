@@ -287,8 +287,8 @@ img { display: block; }
   container-type: inline-size;
 }
 .collage .strip { position: absolute; }
-.strip-a { --fw: 17.5cqw; left: 3cqw; top: 5cqw; z-index: 3; transform: rotate(-3deg); }
-.strip-b { --fw: 15.5cqw; left: 24cqw; top: 1cqw; z-index: 2; transform: rotate(6deg); }
+.strip-a { --fw: 21cqw; left: 2cqw; top: 4cqw; z-index: 3; transform: rotate(-3deg); }
+.strip-b { --fw: 19cqw; left: 25cqw; top: 0; z-index: 2; transform: rotate(6deg); }
 .collage .envelope {
   --ew: 66cqw;
   position: absolute;
