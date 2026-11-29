@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="images/1-prosnja.jpg" />
-  <link rel="stylesheet" href="style.css?v=20261129j" />
+  <link rel="stylesheet" href="style.css?v=20261129k" />
 </head>
 <body class="locked">
 
@@ -274,14 +274,13 @@
           </div>
 
           <div id="attending-fields" class="attending-fields">
-            <label class="field">
-              <span>Trebate li smještaj? *</span>
-              <select name="smjestaj" id="smjestaj">
-                <option value="" disabled selected>Odaberite…</option>
-                <option value="Da">Da</option>
-                <option value="Ne">Ne</option>
-              </select>
-            </label>
+            <div class="field" id="smjestaj-field" role="radiogroup" aria-labelledby="smjestaj-label">
+              <span id="smjestaj-label">Trebate li smještaj? *</span>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="smjestaj" value="Da" /><span>Da</span></label>
+                <label class="choice"><input type="radio" name="smjestaj" value="Ne" /><span>Ne</span></label>
+              </div>
+            </div>
 
             <label class="field">
               <span>Broj gostiju koji dolaze sa mnom</span>
@@ -333,7 +332,7 @@
     </footer>
   </main>
 
-  <script src="config.js?v=20261129j"></script>
-  <script src="script.js?v=20261129j"></script>
+  <script src="config.js?v=20261129k"></script>
+  <script src="script.js?v=20261129k"></script>
 </body>
 </html>
