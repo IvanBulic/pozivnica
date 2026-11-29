@@ -347,13 +347,21 @@ img { display: block; }
   transform: scaleY(0);
   transition: transform .8s ease;
 }
-.env-card {
+.env-slot {
   position: absolute;
   z-index: 2;
+  left: 0;
+  right: 0;
+  top: -200%;
+  bottom: 0;
+  overflow: hidden;
+}
+.env-card {
+  position: absolute;
   left: 5%;
   right: 5%;
-  top: -50%;
-  height: 138%;
+  top: 50%;
+  height: 46%;
   padding: 5cqw 5cqw 0;
   text-align: center;
   background-color: var(--ivory);
