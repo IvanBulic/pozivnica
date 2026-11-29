@@ -22,29 +22,30 @@
     ]);
   }
 
-  function feed(y, ms) {
-    printStrip.style.transition = ms ? "transform " + ms + "ms linear" : "none";
-    printStrip.style.transform = "translateY(" + y + "px)";
+  function move(el, y, ms, easing) {
+    el.style.transition = ms ? "transform " + ms + "ms " + easing : "none";
+    el.style.transform = y ? "translateY(" + y + "px)" : "none";
     return wait(ms);
   }
 
   async function printPhotos() {
-    if (reducedMotion) {
-      printStrip.style.transform = "none";
-      return;
-    }
+    if (reducedMotion) return;
     await imagesReady(printShots.map(function (s) { return s.querySelector("img"); }));
 
-    // The strip feeds down out of the top slot, so the bottom photo emerges first.
-    const top = printStrip.offsetTop;
-    const gap = parseFloat(getComputedStyle(printStrip).rowGap) || 0;
-    await feed(-(top + printStrip.offsetHeight), 0);
+    // Each print emerges from the top slot, then glides down over the earlier ones to its place.
+    const stripTop = printStrip.offsetTop;
+    printShots.forEach(function (shot, i) {
+      shot.style.zIndex = i + 1;
+      move(shot, -(stripTop + shot.offsetTop + shot.offsetHeight), 0);
+    });
     await wait(900);
-    for (const shot of printShots.slice().reverse()) {
-      await feed(-(top + shot.offsetTop - gap / 2), 1100);
-      await wait(380);
+    for (const shot of printShots) {
+      const travel = stripTop + shot.offsetTop;
+      await move(shot, -travel, 1000, "linear");
+      await wait(150);
+      await move(shot, 0, 450 + travel * 0.9, "cubic-bezier(.4, 0, .2, 1)");
+      await wait(250);
     }
-    await feed(0, 700);
   }
   printPhotos();
 
